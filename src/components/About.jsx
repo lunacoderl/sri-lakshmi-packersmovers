@@ -35,20 +35,20 @@ export default function About() {
           >
             <div className="absolute -inset-3 -z-10 rounded-[2rem] bg-gradient-to-tr from-royal-800/15 via-gold-300/30 to-saffron-500/20 blur-sm" />
 
-            {/* Main Uncropped Photo */}
+            {/* Main Uncropped Photo — Office Interior */}
             <div className="group relative overflow-hidden rounded-3xl border-4 border-white bg-slate-900 shadow-2xl shadow-royal-950/15">
               <button
                 type="button"
                 onClick={() =>
-                  setFullscreenSrc('/302edb5b-7114-46dd-9825-1aec885ef7e0.jpg')
+                  setFullscreenSrc('/0f90fd95-befb-4d72-96e8-fcfb2aa05630.jpg')
                 }
                 className="relative block w-full cursor-zoom-in focus:outline-none"
-                aria-label="Expand household packing showcase photo"
+                aria-label="Expand Sri Lakshmi Packers & Movers office photo"
               >
                 <img
-                  src="/302edb5b-7114-46dd-9825-1aec885ef7e0.jpg"
-                  alt="Appliances and furniture wrapped with quilted blankets and corrugated cardboard by Sri Lakshmi Packers & Movers"
-                  className="mx-auto h-auto max-h-[460px] w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                  src="/0f90fd95-befb-4d72-96e8-fcfb2aa05630.jpg"
+                  alt="Sri Lakshmi Packers & Movers office interior at Collector Office Jn., Vizianagaram with corrugated packing rolls"
+                  className="mx-auto h-auto max-h-[480px] w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                 />
                 <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-royal-950/75 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm">
                   <Expand className="h-3.5 w-3.5" />

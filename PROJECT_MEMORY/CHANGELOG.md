@@ -5,6 +5,27 @@ This file is append-only — do not rewrite or remove previous entries.
 
 ---
 
+## 2026-11-30 16:28
+
+### Task
+Set the Vizianagaram office interior image (`/0f90fd95-befb-4d72-96e8-fcfb2aa05630.jpg`) as the primary featured photo in the About section (`About.jsx`), uncropped with full-screen zoom.
+
+### Result
+Updated `src/components/About.jsx` so `/0f90fd95-befb-4d72-96e8-fcfb2aa05630.jpg` renders as the main uncropped image in the About section while preserving the storefront inset (`/09cbed76-8fd4-4805-b129-52591234ce2e.jpg`) and full-screen modal viewer.
+
+### Files Modified
+- `src/components/About.jsx` — switched main image slot & fullscreen trigger to `/0f90fd95-befb-4d72-96e8-fcfb2aa05630.jpg`.
+- `PROJECT_MEMORY/CHANGELOG.md`
+- `PROJECT_MEMORY/PROJECT_STATE.md`
+
+### Testing
+- `npm run build` (`vite build`) verified cleanly after edit.
+
+### Next Step
+Verify live preview on Vercel once deployed.
+
+---
+
 ## 2026-11-30 16:19
 
 ### Task
