@@ -5,6 +5,34 @@ This file is append-only — do not rewrite or remove previous entries.
 
 ---
 
+## 2026-11-30 19:18
+
+### Task
+Remove secondary phone number (`+91 7730049143` / `phone2`) across the website, SEO metadata, documentation, and floating call button.
+
+### Result
+Removed all references to `7730049143` and `phone2` from application code, metadata, and `README.md`, keeping `+91 9133390200` as the sole direct contact number and simplifying `FloatingButtons.jsx` to a one-tap `tel:9133390200` action.
+
+### Files Modified
+- `src/data/siteData.js` — removed `phone2` from `BUSINESS_INFO` and updated FAQ answers (`faq-2`, `faq-5`, `faq-6`).
+- `src/components/Hero.jsx` — switched floating Pan-India Network badge number to `BUSINESS_INFO.phone1`.
+- `src/components/About.jsx` — removed `phone2` button from coordinator card.
+- `src/components/Contact.jsx` — updated heading to `Phone Number` and removed `phone2` link.
+- `src/components/Footer.jsx` — removed `phone2` link and Privacy Policy modal reference.
+- `src/components/FloatingButtons.jsx` — replaced dual-number popover with direct one-tap `tel:9133390200` call link.
+- `index.html` — removed `7730049143` from meta description and `MovingCompany` JSON-LD `telephone`.
+- `README.md` — removed `+91 7730049143`.
+- `PROJECT_MEMORY/ARCHITECTURE.md`, `PROJECT_MEMORY/PROJECT_STATE.md`, `PROJECT_MEMORY/CHANGELOG.md`
+
+### Testing
+- Verified zero remaining occurrences of `7730049143` or `phone2` in `src/`, `index.html`, and `README.md`.
+- `npm run build` (`vite build`) verified cleanly.
+
+### Next Step
+Verify updated site on Vercel deployment.
+
+---
+
 ## 2026-11-30 16:28
 
 ### Task

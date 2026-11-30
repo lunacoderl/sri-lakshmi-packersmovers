@@ -6,7 +6,7 @@ Single-page React application built with Vite and Tailwind CSS v4, designed for 
 ## Frontend Architecture
 - **Entry**: `src/main.jsx` renders `src/App.jsx` wrapped in Framer Motion's `<MotionConfig reducedMotion="user">`.
 - **Single-Page Layout**: `src/App.jsx` orchestrates smooth anchor-linked sections (`#home`, `#about`, `#services`, `#gallery`, `#testimonials`, `#faq`, `#contact`), a top scroll-progress indicator, and persistent floating conversion CTAs (`FloatingButtons`).
-- **Data Separation**: Verified business details (`I. Bangar Raju`, `9133390200`, `7730049143`, All-India coverage) and structured section content live in `src/data/siteData.js`.
+- **Data Separation**: Verified business details (`I. Bangar Raju`, `9133390200`, All-India coverage) and structured section content live in `src/data/siteData.js`.
 - **Interactive Lead Generation**:
   - Service cards can pre-select the requested service and scroll smoothly to the Contact quote form.
   - Contact form uses `react-hook-form` with Indian mobile validation (`^[6-9]\d{9}$`), shows clear feedback, and offers one-click pre-filled WhatsApp enquiry dispatch.

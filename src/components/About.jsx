@@ -88,13 +88,7 @@ export default function About() {
                     href={`tel:${BUSINESS_INFO.phone1}`}
                     className="rounded-full bg-royal-800 px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-royal-700"
                   >
-                    {BUSINESS_INFO.phone1}
-                  </a>
-                  <a
-                    href={`tel:${BUSINESS_INFO.phone2}`}
-                    className="rounded-full bg-saffron-500 px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-saffron-600"
-                  >
-                    {BUSINESS_INFO.phone2}
+                    Call {BUSINESS_INFO.phone1}
                   </a>
                 </div>
               </div>

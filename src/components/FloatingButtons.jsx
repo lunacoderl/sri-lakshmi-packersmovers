@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUp, Phone, X } from 'lucide-react';
+import { ArrowUp, Phone } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { BUSINESS_INFO } from '../data/siteData';
 
 export default function FloatingButtons() {
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [callMenuOpen, setCallMenuOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -27,63 +26,20 @@ export default function FloatingButtons() {
 
   return (
     <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
-      {/* Dual-Number Call Popover */}
-      <AnimatePresence>
-        {callMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: 10, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.94 }}
-            className="mb-1 w-56 rounded-2xl border border-royal-100 bg-white p-3 shadow-2xl"
-          >
-            <div className="mb-2 flex items-center justify-between border-b border-slate-100 pb-1.5">
-              <span className="text-xs font-bold text-royal-900">
-                Call {BUSINESS_INFO.contactPerson}
-              </span>
-              <button
-                type="button"
-                onClick={() => setCallMenuOpen(false)}
-                className="text-slate-400 hover:text-slate-700"
-                aria-label="Close call options"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            </div>
-            <div className="space-y-1.5">
-              <a
-                href={`tel:${BUSINESS_INFO.phone1}`}
-                className="flex items-center justify-between rounded-xl bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-900 transition-colors hover:bg-emerald-100"
-              >
-                <span>Primary</span>
-                <span>{BUSINESS_INFO.phone1}</span>
-              </a>
-              <a
-                href={`tel:${BUSINESS_INFO.phone2}`}
-                className="flex items-center justify-between rounded-xl bg-royal-50 px-3 py-2 text-xs font-bold text-royal-900 transition-colors hover:bg-royal-100"
-              >
-                <span>Alternate</span>
-                <span>{BUSINESS_INFO.phone2}</span>
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {/* Button 1: Call Now */}
       <div className="group relative flex items-center">
         <span className="pointer-events-none mr-3 hidden rounded-lg bg-royal-950 px-2.5 py-1 text-xs font-semibold text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100 sm:block">
-          Call Now
+          Call {BUSINESS_INFO.phone1}
         </span>
-        <motion.button
-          type="button"
+        <motion.a
+          href={`tel:${BUSINESS_INFO.phone1}`}
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.95 }}
-          onClick={() => setCallMenuOpen((prev) => !prev)}
-          aria-label="Call Sri Lakshmi Packers & Movers"
+          aria-label={`Call ${BUSINESS_INFO.phone1}`}
           className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-600 text-white shadow-lg shadow-emerald-900/30 ring-2 ring-white transition-shadow hover:bg-emerald-500 hover:shadow-emerald-500/50 sm:h-13 sm:w-13"
         >
           <Phone className="h-5 w-5" />
-        </motion.button>
+        </motion.a>
       </div>
 
       {/* Button 2: WhatsApp */}

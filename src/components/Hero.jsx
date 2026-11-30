@@ -172,7 +172,7 @@ export default function Hero() {
             </span>
             <div className="text-xs">
               <p className="font-extrabold">Pan-India Network</p>
-              <p className="text-slate-600">{BUSINESS_INFO.contactPerson}: {BUSINESS_INFO.phone2}</p>
+              <p className="text-slate-600">{BUSINESS_INFO.contactPerson}: {BUSINESS_INFO.phone1}</p>
             </div>
           </motion.div>
 

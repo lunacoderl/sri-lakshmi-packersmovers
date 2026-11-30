@@ -87,13 +87,6 @@ export default function Footer() {
                 <span>+91 {BUSINESS_INFO.phone1}</span>
               </a>
               <a
-                href={`tel:${BUSINESS_INFO.phone2}`}
-                className="flex items-center gap-2 text-blue-100 transition-colors hover:text-gold-300"
-              >
-                <Phone className="h-4 w-4 text-saffron-400" />
-                <span>+91 {BUSINESS_INFO.phone2}</span>
-              </a>
-              <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -169,8 +162,7 @@ export default function Footer() {
               </p>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
                 For questions regarding your enquiry details, contact{' '}
-                {BUSINESS_INFO.contactPerson} at {BUSINESS_INFO.phone1} or{' '}
-                {BUSINESS_INFO.phone2}.
+                {BUSINESS_INFO.contactPerson} at {BUSINESS_INFO.phone1}.
               </p>
             </motion.div>
           </motion.div>

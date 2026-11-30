@@ -3,7 +3,6 @@ export const BUSINESS_INFO = {
   shortName: 'Sri Lakshmi',
   contactPerson: 'I. Bangar Raju',
   phone1: '9133390200',
-  phone2: '7730049143',
   whatsappNumber: '919133390200',
   whatsappPrefill:
     'Hello, I am interested in your packing and moving services. I would like to get a quotation.',
@@ -391,7 +390,7 @@ export const FAQ_ITEMS = [
     id: 'faq-2',
     question: 'How can I request a moving quotation?',
     answer:
-      'You can request a free moving quote by filling out the enquiry form below, messaging us on WhatsApp, or calling I. Bangar Raju directly on 9133390200 or 7730049143. (Final quotation terms to be confirmed with the client.)',
+      'You can request a free moving quote by filling out the enquiry form below, messaging us on WhatsApp, or calling I. Bangar Raju directly on 9133390200. (Final quotation terms to be confirmed with the client.)',
     provisional: true,
   },
   {
@@ -412,14 +411,14 @@ export const FAQ_ITEMS = [
     id: 'faq-5',
     question: 'How can I contact Sri Lakshmi Packers & Movers?',
     answer:
-      'You can reach I. Bangar Raju directly by phone or WhatsApp at 9133390200 or 7730049143, visit our office at Collector Office Jn., Vizianagaram, or submit your moving details using the Contact Us form.',
+      'You can reach I. Bangar Raju directly by phone or WhatsApp at 9133390200, visit our office at Collector Office Jn., Vizianagaram, or submit your moving details using the Contact Us form.',
     provisional: false,
   },
   {
     id: 'faq-6',
     question: 'How can I track or enquire about my shipment?',
     answer:
-      'For live transit updates and shipment status, customers can call or message our coordinator numbers (9133390200 / 7730049143). (Formal tracking process to be confirmed by client.)',
+      'For live transit updates and shipment status, customers can call or message our coordinator number (9133390200). (Formal tracking process to be confirmed by client.)',
     provisional: true,
   },
   {

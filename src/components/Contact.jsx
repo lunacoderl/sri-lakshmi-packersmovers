@@ -147,7 +147,7 @@ export default function Contact({ selectedService }) {
                   </span>
                   <div>
                     <p className="text-xs font-semibold tracking-wider text-gold-300 uppercase">
-                      Phone Numbers
+                      Phone Number
                     </p>
                     <div className="mt-1 flex flex-col gap-0.5">
                       <a
@@ -155,12 +155,6 @@ export default function Contact({ selectedService }) {
                         className="font-display text-lg font-extrabold text-white transition-colors hover:text-gold-300"
                       >
                         +91 {BUSINESS_INFO.phone1}
-                      </a>
-                      <a
-                        href={`tel:${BUSINESS_INFO.phone2}`}
-                        className="font-display text-lg font-extrabold text-white transition-colors hover:text-gold-300"
-                      >
-                        +91 {BUSINESS_INFO.phone2}
                       </a>
                     </div>
                   </div>
