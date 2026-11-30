@@ -1,0 +1,108 @@
+# Changelog
+
+All changes to this project are recorded here in reverse-chronological order.
+This file is append-only — do not rewrite or remove previous entries.
+
+---
+
+## 2026-11-30 16:02
+
+### Task
+Add `vercel.json`, `.gitignore`, and `README.md`, initialize Git repository, and push to `https://github.com/lunacoderl/sri-lakshmi-packersmovers.git`.
+
+### Result
+Created deployment config (`vercel.json`), ignore rules (`.gitignore`), and project documentation (`README.md`); prepared Git repository on branch `main` with remote `origin`.
+
+### Files Created
+- `vercel.json` — Vite SPA rewrite & immutable `/assets/` cache headers for Vercel deployment
+- `.gitignore` — excludes `node_modules/`, `dist/`, `.env*`, `.vercel`, logs, and IDE/OS artifacts
+- `README.md` — project overview, verified business info, tech stack, folder structure, and setup instructions
+
+### Files Modified
+- `PROJECT_MEMORY/CHANGELOG.md`
+- `PROJECT_MEMORY/PROJECT_STATE.md`
+
+### Next Step
+Verify remote push status on `origin/main` and deploy on Vercel if needed.
+
+---
+
+## 2026-11-30 15:57
+
+### Task
+Implement the complete one-page React + Vite website for Sri Lakshmi Packers & Movers with placeholder visuals (no generated images) and verify production build.
+
+### Result
+Built the complete responsive single-page application in `c:\Users\user\Desktop\Projects\sri-lakshmi-packers` across all 9 requested sections plus floating CTAs, SEO files, and top scroll-progress bar. Production bundle built cleanly via `npm run build`.
+
+### Files Created
+- `package.json`
+- `vite.config.js`
+- `index.html`
+- `public/robots.txt`
+- `public/sitemap.xml`
+- `src/index.css`
+- `src/main.jsx`
+- `src/App.jsx`
+- `src/data/siteData.js`
+- `src/components/BrandLogo.jsx`
+- `src/components/PhotoPlaceholder.jsx`
+- `src/components/Navbar.jsx`
+- `src/components/Hero.jsx`
+- `src/components/About.jsx`
+- `src/components/Services.jsx`
+- `src/components/Gallery.jsx`
+- `src/components/Testimonials.jsx`
+- `src/components/FAQ.jsx`
+- `src/components/Contact.jsx`
+- `src/components/Footer.jsx`
+- `src/components/FloatingButtons.jsx`
+
+### Files Modified
+- `PROJECT_MEMORY/DECISIONS.md` — recorded decision to use reusable `PhotoPlaceholder` components and custom SVG illustrations instead of generated images.
+- `PROJECT_MEMORY/PROJECT_STATE.md` — updated completed features, tech stack versions, and known limitations.
+- `PROJECT_MEMORY/CURRENT_TASK.md` — marked implementation steps complete.
+- `PROJECT_MEMORY/NEXT_STEPS.md` — updated post-build handoff steps.
+- `PROJECT_MEMORY/TEST_STATUS.md` — recorded `npm run build` pass and Chrome DevTools connection limitation.
+
+### Code Changes
+- Configured Tailwind CSS v4 theme tokens (`royal`, `saffron`, `gold`) and Outfit / Plus Jakarta Sans typography in `src/index.css` and `index.html`.
+- Centralized verified business contact details (`I. Bangar Raju`, `9133390200`, `7730049143`, `All over India`, `Safe and secure delivery`), services, gallery slots, testimonial review slots, and FAQs in `src/data/siteData.js`.
+- Built reusable `PhotoPlaceholder` component supporting future `imageSrc` drop-in replacement with automatic fallback.
+- Wired `Services` → `Contact` service pre-selection and `react-hook-form` Indian mobile regex validation (`/^[6-9]\d{9}$/`) with instant pre-filled WhatsApp dispatch.
+
+### Dependencies
+- Installed `react`, `react-dom`, `framer-motion`, `lucide-react`, `react-icons`, `react-hook-form`, `vite`, `@vitejs/plugin-react`, `tailwindcss`, `@tailwindcss/vite`.
+
+### Testing
+- `npm run build` (`vite build`) passed in 14.28s, bundling 2049 modules into `dist/`.
+- Automated Chrome DevTools browser verification could not connect (`DevToolsActivePort` ENOENT on host Chrome).
+
+### Next Step
+Preview locally with `npm run dev` in a browser, drop genuine photos into `public/images/` or `public/gallery/` via `imageSrc` props, and replace provisional testimonials/address once confirmed by the client.
+
+---
+
+## 2026-11-30 15:48
+
+### Task
+Project memory initialization and initial project setup for Sri Lakshmi Packers & Movers one-page website.
+
+### Result
+Created `c:\Users\user\Desktop\Projects\sri-lakshmi-packers\PROJECT_MEMORY\` and initialized core engineering memory files prior to building the React + Vite application.
+
+### Files Created
+- `PROJECT_MEMORY/PROJECT_STATE.md`
+- `PROJECT_MEMORY/CHANGELOG.md`
+- `PROJECT_MEMORY/CURRENT_TASK.md`
+- `PROJECT_MEMORY/NEXT_STEPS.md`
+- `PROJECT_MEMORY/ARCHITECTURE.md`
+- `PROJECT_MEMORY/UI_STRUCTURE.md`
+- `PROJECT_MEMORY/DECISIONS.md`
+- `PROJECT_MEMORY/TEST_STATUS.md`
+
+### Code Changes
+- Initialized project memory baseline before scaffolding `package.json`, assets, and React components.
+
+### Next Step
+Install npm dependencies (`tailwindcss`, `@tailwindcss/vite`, `framer-motion`, `lucide-react`, `react-icons`, `react-hook-form`), generate brand/logistics imagery, and build all website sections.

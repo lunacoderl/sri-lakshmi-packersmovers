@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-royal-950: #091d4a;
+  --color-royal-900: #0f2c6e;
+  --color-royal-800: #13398f;
+  --color-royal-700: #1847b3;
+  --color-royal-600: #1e56d9;
+  --color-royal-50: #eff5ff;
+
+  --color-saffron-600: #ea580c;
+  --color-saffron-500: #f97316;
+  --color-saffron-400: #fb923c;
+
+  --color-gold-500: #eab308;
+  --color-gold-400: #facc15;
+  --color-gold-300: #fde047;
+  --color-gold-50: #fefce8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Subtle diagonal kraft/blueprint grid for clean image placeholder slots */
+.placeholder-pattern {
+  background-color: #f8fafc;
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.hero-gradient {
+  background: radial-gradient(circle at 18% 20%, rgba(250, 204, 21, 0.16), transparent 45%),
+    radial-gradient(circle at 82% 28%, rgba(249, 115, 22, 0.18), transparent 48%),
+    linear-gradient(135deg, #091d4a 0%, #103783 52%, #1749ad 100%);
+}
