@@ -2,13 +2,14 @@
 
 ## Last Test Run
 - **Date**: 2026-11-30
-- **Result**: Partial (Production build passed; automated Chrome DevTools live browser inspection blocked by host Chrome remote-debugging configuration)
+- **Result**: Production build & asset coverage check passed
 
 ## Tests Executed
-- `npm run build` (`vite build`): **PASS** — transformed 2049 modules cleanly in 14.28s (`dist/index.html` 2.50 kB, `dist/assets/index-CukIm3Sv.css` 68.10 kB, `dist/assets/index-BFgOKHk-.js` 489.16 kB).
+- `public/` image coverage check: **PASS** — 27/27 images (`logo.png` + 26 `.jpg` photos) referenced in `src/data/siteData.js` (0 missing).
+- `npm run build` (`vite build`): **PASS** — transformed 2048 modules cleanly in 11.51s (`dist/index.html` 2.90 kB, `dist/assets/index-ChDJ0Y1a.css` 68.61 kB, `dist/assets/index-RuHBmvUR.js` 491.66 kB).
 
 ## Manual Verification
-- Attempted `browser` subagent verification against `http://localhost:4173`; failed to attach to Chrome (`DevToolsActivePort` ENOENT).
+- Visual inspection of all 27 images in `public/` performed prior to layout mapping to verify subjects, orientation, and verified `Collector Office Jn., Vizianagaram` address.
 
 ## Build Status
 - Builds cleanly with zero Vite/Tailwind/JSX errors.
@@ -17,4 +18,4 @@
 - Not configured separately.
 
 ## Known Edge Cases
-- Contact form currently provides client-side validation + instant pre-filled WhatsApp enquiry handoff (no server backend configured yet).
+- Contact form provides client-side validation + instant pre-filled WhatsApp enquiry handoff (no server backend configured).

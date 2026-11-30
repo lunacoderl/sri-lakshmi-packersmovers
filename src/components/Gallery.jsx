@@ -1,24 +1,24 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
-import PhotoPlaceholder from './PhotoPlaceholder';
+import { ChevronLeft, ChevronRight, Expand, Images, X } from 'lucide-react';
 import { GALLERY_FILTERS, GALLERY_ITEMS } from '../data/siteData';
 
-const CATEGORY_VARIANT = {
-  Household: 'household',
-  Packing: 'packing',
-  Trucks: 'loading',
-  Transportation: 'transportation',
-};
+const INITIAL_ALL_LIMIT = 9;
 
 export default function Gallery() {
   const [activeFilter, setActiveFilter] = useState('All');
+  const [showAllPhotos, setShowAllPhotos] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   const filteredItems =
     activeFilter === 'All'
       ? GALLERY_ITEMS
       : GALLERY_ITEMS.filter((item) => item.category === activeFilter);
+
+  const visibleItems =
+    activeFilter === 'All' && !showAllPhotos
+      ? filteredItems.slice(0, INITIAL_ALL_LIMIT)
+      : filteredItems;
 
   useEffect(() => {
     if (lightboxIndex === null) return undefined;
@@ -54,24 +54,24 @@ export default function Gallery() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5 }}
-          className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end"
+          className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end"
         >
           <div className="max-w-2xl">
             <span className="inline-flex items-center rounded-full bg-royal-50 px-3.5 py-1 text-xs font-bold tracking-wider text-royal-800 uppercase ring-1 ring-royal-200">
-              Our Work Showcase
+              Real Packing &amp; Fleet Work ({GALLERY_ITEMS.length} Photos)
             </span>
             <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-royal-950 sm:text-4xl">
               Packing, Loading &amp; Moving Gallery
             </h2>
             <p className="mt-2.5 text-base text-slate-600">
-              Dedicated image slots prepared for your real packing, cardboard box, and
-              moving truck photographs. Click any card to preview the full-screen lightbox.
+              Every photograph is shown uncropped in its original framing. Click any
+              photo to open full-screen view.
             </p>
           </div>
 
           {/* Filter Pills */}
           <div
-            className="flex flex-wrap gap-2 rounded-2xl bg-slate-100 p-1.5"
+            className="flex flex-wrap gap-1.5 rounded-2xl bg-slate-100 p-1.5"
             role="tablist"
             aria-label="Gallery category filter"
           >
@@ -87,7 +87,7 @@ export default function Gallery() {
                     setActiveFilter(filter);
                     setLightboxIndex(null);
                   }}
-                  className={`relative rounded-xl px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
+                  className={`relative rounded-xl px-3.5 py-2 text-xs font-bold transition-colors sm:text-sm ${
                     isSelected
                       ? 'text-white'
                       : 'text-slate-600 hover:text-royal-900'
@@ -107,65 +107,69 @@ export default function Gallery() {
           </div>
         </motion.div>
 
-        {/* Asymmetrical Masonry-style Grid (2 cols mobile, 3 cols desktop) */}
-        <motion.div
-          layout
-          className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3 lg:auto-rows-[230px]"
-        >
-          <AnimatePresence mode="popLayout">
-            {filteredItems.map((item, idx) => {
-              const spanClasses =
-                item.aspect === 'tall'
-                  ? 'lg:row-span-2 aspect-[3/4] lg:aspect-auto'
-                  : item.aspect === 'wide'
-                    ? 'col-span-2 lg:col-span-1 aspect-[16/10] lg:aspect-auto'
-                    : 'aspect-[4/3] lg:aspect-auto';
+        {/* True Natural-Aspect Masonry Grid (0% Cropping) */}
+        <div className="mt-10 columns-2 gap-4 space-y-4 sm:gap-6 sm:space-y-6 lg:columns-3">
+          {visibleItems.map((item) => {
+            const fullIndex = filteredItems.findIndex((f) => f.id === item.id);
+            return (
+              <motion.button
+                key={item.id}
+                type="button"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.35 }}
+                onClick={() => setLightboxIndex(fullIndex)}
+                className="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 text-left shadow-sm transition-shadow duration-300 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-royal-500/30 sm:rounded-3xl"
+              >
+                <img
+                  src={item.imageSrc}
+                  alt={item.title}
+                  loading="lazy"
+                  className="block h-auto w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
 
-              return (
-                <motion.button
-                  key={item.id}
-                  layout
-                  type="button"
-                  initial={{ opacity: 0, scale: 0.94 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.92 }}
-                  transition={{ duration: 0.35 }}
-                  onClick={() => setLightboxIndex(idx)}
-                  className={`group relative overflow-hidden rounded-3xl border border-slate-200 text-left shadow-sm transition-shadow duration-300 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-royal-500/30 ${spanClasses}`}
-                >
-                  <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-105">
-                    <PhotoPlaceholder
-                      variant={CATEGORY_VARIANT[item.category] || 'packing'}
-                      code={item.placeholderCode}
-                      title={item.title}
-                      subtitle={item.note}
-                    />
-                  </div>
-
-                  {/* Dark Overlay with Title & Expand Hint */}
-                  <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-royal-950/90 via-royal-950/30 to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                    <div className="flex items-end justify-between gap-3">
-                      <div>
-                        <span className="inline-block rounded-full bg-saffron-500 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-white uppercase">
-                          {item.category}
-                        </span>
-                        <h3 className="mt-1.5 font-display text-base font-bold text-white sm:text-lg">
-                          {item.title}
-                        </h3>
-                      </div>
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm">
-                        <Expand className="h-4 w-4" />
+                {/* Hover Overlay with Title & Expand Icon */}
+                <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-royal-950/90 via-royal-950/25 to-transparent p-3.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:p-5">
+                  <div className="flex items-end justify-between gap-2">
+                    <div>
+                      <span className="inline-block rounded-full bg-saffron-500 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-white uppercase">
+                        {item.category}
                       </span>
+                      <h3 className="mt-1.5 font-display text-xs font-bold text-white sm:text-base">
+                        {item.title}
+                      </h3>
                     </div>
+                    <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm sm:flex">
+                      <Expand className="h-4 w-4" />
+                    </span>
                   </div>
-                </motion.button>
-              );
-            })}
-          </AnimatePresence>
-        </motion.div>
+                </div>
+              </motion.button>
+            );
+          })}
+        </div>
+
+        {/* Show All / Collapse Toggle for 'All' tab */}
+        {activeFilter === 'All' && filteredItems.length > INITIAL_ALL_LIMIT && (
+          <div className="mt-10 text-center">
+            <button
+              type="button"
+              onClick={() => setShowAllPhotos((prev) => !prev)}
+              className="inline-flex items-center gap-2.5 rounded-full border-2 border-royal-800 bg-white px-7 py-3 text-sm font-extrabold text-royal-900 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-royal-800 hover:text-white"
+            >
+              <Images className="h-4 w-4" />
+              <span>
+                {showAllPhotos
+                  ? `Show Fewer Photos`
+                  : `View All ${filteredItems.length} Real Work Photos`}
+              </span>
+            </button>
+          </div>
+        )}
       </div>
 
-      {/* Fullscreen Lightbox */}
+      {/* True Fullscreen Uncropped Lightbox */}
       <AnimatePresence>
         {activeItem && (
           <motion.div
@@ -173,71 +177,82 @@ export default function Gallery() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setLightboxIndex(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-royal-950/90 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-[70] flex flex-col items-center justify-between bg-black/95 p-4 backdrop-blur-md sm:p-6"
             role="dialog"
             aria-modal="true"
             aria-label={activeItem.title}
           >
-            <motion.div
-              initial={{ scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.94, opacity: 0 }}
+            {/* Top Bar */}
+            <div
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-white/15 bg-royal-900 shadow-2xl"
+              className="flex w-full max-w-6xl items-center justify-between gap-4 text-white"
             >
+              <div>
+                <span className="text-xs font-bold tracking-wider text-gold-300 uppercase">
+                  {activeItem.category} • {lightboxIndex + 1} / {filteredItems.length}
+                </span>
+                <h3 className="font-display text-base font-bold sm:text-lg">
+                  {activeItem.title}
+                </h3>
+              </div>
               <button
                 type="button"
                 onClick={() => setLightboxIndex(null)}
-                className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-black/45 text-white transition-colors hover:bg-saffron-500"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-saffron-500"
                 aria-label="Close lightbox"
               >
                 <X className="h-5 w-5" />
               </button>
+            </div>
 
-              <div className="aspect-[16/10] w-full">
-                <PhotoPlaceholder
-                  variant={CATEGORY_VARIANT[activeItem.category] || 'packing'}
-                  code={activeItem.placeholderCode}
-                  title={activeItem.title}
-                  subtitle={activeItem.note}
-                />
+            {/* Full-Screen Uncropped Image */}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative my-3 flex flex-1 items-center justify-center"
+            >
+              <motion.img
+                key={activeItem.id}
+                src={activeItem.imageSrc}
+                alt={activeItem.title}
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.2 }}
+                className="max-h-[78vh] max-w-[94vw] rounded-xl object-contain shadow-2xl"
+              />
+            </div>
+
+            {/* Bottom Caption + Prev / Next */}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-3 text-white"
+            >
+              <p className="text-xs text-blue-100 sm:text-sm">{activeItem.note}</p>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLightboxIndex(
+                      (lightboxIndex - 1 + filteredItems.length) %
+                        filteredItems.length
+                    )
+                  }
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:bg-saffron-500"
+                  aria-label="Previous image"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLightboxIndex((lightboxIndex + 1) % filteredItems.length)
+                  }
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:bg-saffron-500"
+                  aria-label="Next image"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
               </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-4 bg-royal-950 px-6 py-4 text-white">
-                <div>
-                  <span className="text-xs font-bold tracking-wider text-gold-300 uppercase">
-                    {activeItem.category} • {lightboxIndex + 1} / {filteredItems.length}
-                  </span>
-                  <h3 className="font-display text-lg font-bold">{activeItem.title}</h3>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setLightboxIndex(
-                        (lightboxIndex - 1 + filteredItems.length) %
-                          filteredItems.length
-                      )
-                    }
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-saffron-500"
-                    aria-label="Previous image"
-                  >
-                    <ChevronLeft className="h-5 w-5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setLightboxIndex((lightboxIndex + 1) % filteredItems.length)
-                    }
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-saffron-500"
-                    aria-label="Next image"
-                  >
-                    <ChevronRight className="h-5 w-5" />
-                  </button>
-                </div>
-              </div>
-            </motion.div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

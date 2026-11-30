@@ -1,12 +1,14 @@
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
+  Expand,
   MapPinned,
   PackageCheck,
   ShieldCheck,
   Truck,
+  X,
 } from 'lucide-react';
-import PhotoPlaceholder from './PhotoPlaceholder';
 import { BUSINESS_INFO, TRUST_STRIP_ITEMS } from '../data/siteData';
 
 const ICON_MAP = {
@@ -17,54 +19,84 @@ const ICON_MAP = {
 };
 
 export default function About() {
+  const [fullscreenSrc, setFullscreenSrc] = useState(null);
+
   return (
     <section id="about" className="relative overflow-hidden bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Left Column — Image reveal from bottom + hover scale */}
+          {/* Left Column — Uncropped real packing & office visual composition */}
           <motion.div
             initial={{ opacity: 0, y: 48 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="relative lg:col-span-6"
           >
-            {/* Decorative royal-blue & saffron frame backdrop */}
             <div className="absolute -inset-3 -z-10 rounded-[2rem] bg-gradient-to-tr from-royal-800/15 via-gold-300/30 to-saffron-500/20 blur-sm" />
-            <div className="group relative aspect-[4/3] overflow-hidden rounded-3xl border-4 border-white shadow-2xl shadow-royal-950/15">
-              <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-105">
-                <PhotoPlaceholder
-                  variant="team"
-                  code="ABOUT-01"
-                  title="Professional Packing & Transportation"
-                  subtitle="Placeholder for real photo of Sri Lakshmi Packers & Movers team wrapping household items and loading."
+
+            {/* Main Uncropped Photo */}
+            <div className="group relative overflow-hidden rounded-3xl border-4 border-white bg-slate-900 shadow-2xl shadow-royal-950/15">
+              <button
+                type="button"
+                onClick={() =>
+                  setFullscreenSrc('/302edb5b-7114-46dd-9825-1aec885ef7e0.jpg')
+                }
+                className="relative block w-full cursor-zoom-in focus:outline-none"
+                aria-label="Expand household packing showcase photo"
+              >
+                <img
+                  src="/302edb5b-7114-46dd-9825-1aec885ef7e0.jpg"
+                  alt="Appliances and furniture wrapped with quilted blankets and corrugated cardboard by Sri Lakshmi Packers & Movers"
+                  className="mx-auto h-auto max-h-[460px] w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                 />
-              </div>
+                <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-royal-950/75 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm">
+                  <Expand className="h-3.5 w-3.5" />
+                  <span>Full View</span>
+                </span>
+              </button>
             </div>
 
-            {/* Coordinator Overlay Card */}
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-royal-100 bg-royal-50/90 px-5 py-3.5 shadow-sm sm:mx-4 sm:-mt-8 sm:relative sm:z-10 sm:bg-white">
-              <div>
-                <p className="text-xs font-bold tracking-wider text-saffron-600 uppercase">
-                  Direct Coordinator
-                </p>
-                <p className="font-display text-base font-extrabold text-royal-950">
-                  {BUSINESS_INFO.contactPerson}
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                <a
-                  href={`tel:${BUSINESS_INFO.phone1}`}
-                  className="rounded-full bg-royal-800 px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-royal-700"
-                >
-                  {BUSINESS_INFO.phone1}
-                </a>
-                <a
-                  href={`tel:${BUSINESS_INFO.phone2}`}
-                  className="rounded-full bg-saffron-500 px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-saffron-600"
-                >
-                  {BUSINESS_INFO.phone2}
-                </a>
+            {/* Secondary Branch Storefront Inset + Coordinator Card */}
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-center">
+              <button
+                type="button"
+                onClick={() =>
+                  setFullscreenSrc('/09cbed76-8fd4-4805-b129-52591234ce2e.jpg')
+                }
+                className="group relative overflow-hidden rounded-2xl border border-royal-100 bg-slate-900 p-1 shadow-md sm:col-span-5"
+                aria-label="View Vizianagaram office photo full screen"
+              >
+                <img
+                  src="/09cbed76-8fd4-4805-b129-52591234ce2e.jpg"
+                  alt="Sri Lakshmi Packers & Movers Office at Collector Office Jn., Vizianagaram"
+                  className="h-28 w-full rounded-xl object-contain transition-transform duration-300 group-hover:scale-105"
+                />
+              </button>
+
+              <div className="flex flex-col justify-between gap-2 rounded-2xl border border-royal-100 bg-royal-50/75 px-5 py-3.5 shadow-sm sm:col-span-7">
+                <div>
+                  <p className="text-xs font-bold tracking-wider text-saffron-600 uppercase">
+                    Direct Coordinator • {BUSINESS_INFO.officeLocation}
+                  </p>
+                  <p className="font-display text-base font-extrabold text-royal-950">
+                    {BUSINESS_INFO.contactPerson}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href={`tel:${BUSINESS_INFO.phone1}`}
+                    className="rounded-full bg-royal-800 px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-royal-700"
+                  >
+                    {BUSINESS_INFO.phone1}
+                  </a>
+                  <a
+                    href={`tel:${BUSINESS_INFO.phone2}`}
+                    className="rounded-full bg-saffron-500 px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-saffron-600"
+                  >
+                    {BUSINESS_INFO.phone2}
+                  </a>
+                </div>
               </div>
             </div>
           </motion.div>
@@ -110,11 +142,11 @@ export default function About() {
               At <strong className="text-royal-900">{BUSINESS_INFO.name}</strong>, every
               relocation begins with{' '}
               <span className="font-semibold text-saffron-600">
-                careful handling and secure packing
+                careful handling and multi-layer protective packing
               </span>
-              . Whether you are shifting a family home or moving commercial goods, our focus
-              is protecting your furniture, appliances, and personal essentials from pickup
-              to final placement.
+              . From tall wardrobes, dining tables, and refrigerators to fragile kitchen
+              cartons and two-wheelers, each item is wrapped in corrugated sheets, moving
+              blankets, and stretch film before loading.
             </motion.p>
 
             <motion.p
@@ -124,13 +156,15 @@ export default function About() {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="mt-4 text-base leading-relaxed text-slate-600"
             >
-              With dedicated coordination led by{' '}
+              Based at{' '}
+              <strong className="text-royal-900">{BUSINESS_INFO.officeLocation}</strong>{' '}
+              and led directly by{' '}
               <strong className="text-royal-900">{BUSINESS_INFO.contactPerson}</strong>, we
-              support{' '}
+              provide{' '}
               <span className="font-semibold text-saffron-600">
                 all-India safe and secure delivery
               </span>{' '}
-              and straightforward communication at every step of your move.
+              with clear, personal coordination from pickup to unloading.
             </motion.p>
 
             <motion.div
@@ -148,10 +182,10 @@ export default function About() {
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
               <a
-                href="#services"
+                href="#gallery"
                 className="text-sm font-bold text-saffron-600 underline decoration-saffron-300 underline-offset-4 transition-colors hover:text-saffron-700"
               >
-                Explore Our Services
+                See All 26 Work Photos
               </a>
             </motion.div>
           </div>
@@ -184,6 +218,37 @@ export default function About() {
           })}
         </div>
       </div>
+
+      {/* Fullscreen Viewer */}
+      <AnimatePresence>
+        {fullscreenSrc && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setFullscreenSrc(null)}
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-black/95 p-4 backdrop-blur-md"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Full screen image viewer"
+          >
+            <button
+              type="button"
+              onClick={() => setFullscreenSrc(null)}
+              className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white hover:bg-saffron-500"
+              aria-label="Close full screen view"
+            >
+              <X className="h-6 w-6" />
+            </button>
+            <img
+              src={fullscreenSrc}
+              alt="Sri Lakshmi Packers & Movers full view"
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-[90vh] max-w-[95vw] rounded-xl object-contain"
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

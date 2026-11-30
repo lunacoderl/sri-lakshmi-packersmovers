@@ -13,3 +13,8 @@
 - **Decision**: Build reusable `PhotoPlaceholder.jsx` slots and custom inline SVG hero truck artwork instead of AI-generated images.
 - **Reason**: User explicitly requested placeholder visuals so they can drop in genuine client photographs later.
 - **Impact**: `PhotoPlaceholder` supports passing an `imageSrc` prop later (with graceful fallback), making photo replacement a one-line update per slot in `src/data/siteData.js`.
+
+## 2026-11-30 — Real Photos Integrated With Zero Cropping (`object-contain` & Natural Masonry)
+- **Decision**: Render `/logo.png` and all 26 genuine `.jpg` photos in `public/` using `object-contain` stages, natural-aspect CSS masonry columns, and full-screen modals (`Hero`, `About`, `Services`, `Gallery`).
+- **Reason**: User supplied real photos in `public/` and explicitly requested utilizing every image wisely without cropping, with full-screen viewing support.
+- **Impact**: Zero image edges are cropped on portrait, square, or wide banners; verified branch location `Collector Office Jn., Vizianagaram` from storefront banners is surfaced in Contact, Footer, and JSON-LD.

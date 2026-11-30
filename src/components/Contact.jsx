@@ -104,7 +104,7 @@ export default function Contact({ selectedService }) {
         </motion.div>
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left Column — Verified Contact Details & Coverage Card (No Fake Map) */}
+          {/* Left Column — Verified Contact Details & Office Photo */}
           <motion.div
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -126,8 +126,8 @@ export default function Contact({ selectedService }) {
                 message anytime for a quick estimate.
               </p>
 
-              <div className="mt-7 space-y-4">
-                <div className="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-white/5 p-4">
+              <div className="mt-6 space-y-3.5">
+                <div className="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-white/5 p-3.5">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-saffron-500 text-white">
                     <UserCheck className="h-5 w-5" />
                   </span>
@@ -141,7 +141,7 @@ export default function Contact({ selectedService }) {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div className="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-white/5 p-3.5">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold-400 text-royal-950">
                     <Phone className="h-5 w-5" />
                   </span>
@@ -149,7 +149,7 @@ export default function Contact({ selectedService }) {
                     <p className="text-xs font-semibold tracking-wider text-gold-300 uppercase">
                       Phone Numbers
                     </p>
-                    <div className="mt-1 flex flex-col gap-1">
+                    <div className="mt-1 flex flex-col gap-0.5">
                       <a
                         href={`tel:${BUSINESS_INFO.phone1}`}
                         className="font-display text-lg font-extrabold text-white transition-colors hover:text-gold-300"
@@ -166,27 +166,27 @@ export default function Contact({ selectedService }) {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div className="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-white/5 p-3.5">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-royal-600 text-gold-300">
                     <Globe2 className="h-5 w-5" />
                   </span>
                   <div>
                     <p className="text-xs font-semibold tracking-wider text-gold-300 uppercase">
-                      Service Coverage
+                      Office &amp; Coverage
                     </p>
                     <p className="mt-0.5 text-sm font-bold text-white">
                       {BUSINESS_INFO.coverage}
                     </p>
                     <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-blue-200">
-                      <MapPin className="h-3.5 w-3.5 text-saffron-400" />
-                      <span>Office address will be added once confirmed by client</span>
+                      <MapPin className="h-3.5 w-3.5 shrink-0 text-saffron-400" />
+                      <span>{BUSINESS_INFO.officeLocation}</span>
                     </p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="mt-7 border-t border-white/15 pt-6">
+            <div className="mt-6 border-t border-white/15 pt-5">
               <a
                 href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(
                   BUSINESS_INFO.whatsappPrefill
@@ -324,7 +324,7 @@ export default function Contact({ selectedService }) {
                   <input
                     id="pickupLocation"
                     type="text"
-                    placeholder="City / Area (e.g., Hyderabad)"
+                    placeholder="City / Area (e.g., Vizianagaram)"
                     {...register('pickupLocation', {
                       required: 'Please enter your pickup location.',
                     })}
@@ -427,7 +427,7 @@ export default function Contact({ selectedService }) {
                 <textarea
                   id="message"
                   rows={3}
-                  placeholder="Share house size (e.g., 2 BHK), major furniture/appliances, or floor details..."
+                  placeholder="Share house size (e.g., 2 BHK), major furniture/appliances, two-wheeler, or floor details..."
                   {...register('message')}
                   className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm text-slate-900 transition-colors focus:border-royal-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-royal-500/20"
                 />

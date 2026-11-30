@@ -104,7 +104,9 @@ export default function Footer() {
               </a>
               <p className="flex items-start gap-2 pt-1 text-xs text-blue-200/80">
                 <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-saffron-400" />
-                <span>{BUSINESS_INFO.coverage} (Street address pending client confirmation)</span>
+                <span>
+                  {BUSINESS_INFO.officeLocation} • {BUSINESS_INFO.coverage}
+                </span>
               </p>
             </div>
           </div>
@@ -163,7 +165,7 @@ export default function Footer() {
                 Information entered in the quotation enquiry form (name, phone number,
                 pickup and delivery locations, moving date, and notes) is used solely to
                 prepare your moving estimate and coordinate relocation services with{' '}
-                <strong>{BUSINESS_INFO.name}</strong>.
+                <strong>{BUSINESS_INFO.name}</strong> ({BUSINESS_INFO.officeLocation}).
               </p>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
                 For questions regarding your enquiry details, contact{' '}

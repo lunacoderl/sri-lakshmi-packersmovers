@@ -1,14 +1,17 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
 import {
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Expand,
   MapPin,
-  Package,
   PhoneCall,
   ShieldCheck,
   Sparkles,
-  Truck,
+  X,
 } from 'lucide-react';
-import { BUSINESS_INFO } from '../data/siteData';
+import { BUSINESS_INFO, HERO_SHOWCASE_SLIDES } from '../data/siteData';
 
 const HEADLINE_WORDS = ['Moving', 'Made', 'Easy,', 'Safe', '&', 'Secure!'];
 
@@ -16,6 +19,20 @@ export default function Hero() {
   const { scrollY } = useScroll();
   const shapeY1 = useTransform(scrollY, [0, 600], [0, 70]);
   const shapeY2 = useTransform(scrollY, [0, 600], [0, -55]);
+
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [fullscreenOpen, setFullscreenOpen] = useState(false);
+
+  useEffect(() => {
+    if (paused || fullscreenOpen) return undefined;
+    const id = setInterval(() => {
+      setSlideIndex((prev) => (prev + 1) % HERO_SHOWCASE_SLIDES.length);
+    }, 4500);
+    return () => clearInterval(id);
+  }, [paused, fullscreenOpen]);
+
+  const activeSlide = HERO_SHOWCASE_SLIDES[slideIndex];
 
   return (
     <section
@@ -42,7 +59,7 @@ export default function Hero() {
         }}
       />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
         {/* Left Column */}
         <div className="lg:col-span-6">
           <motion.div
@@ -87,8 +104,8 @@ export default function Hero() {
           >
             Move your home or business with confidence.{' '}
             <strong className="font-semibold text-white">{BUSINESS_INFO.name}</strong>{' '}
-            delivers your belongings across India with careful packing, reliable loading,
-            and safe &amp; secure transportation.
+            delivers your belongings across India with multi-layer corrugated wrapping,
+            careful loading, and safe &amp; secure transportation.
           </motion.p>
 
           {/* Primary CTAs */}
@@ -129,211 +146,150 @@ export default function Hero() {
               <span>Safe &amp; Secure Delivery</span>
             </div>
             <div className="flex items-center gap-2.5 text-sm text-blue-50">
-              <PhoneCall className="h-5 w-5 shrink-0 text-gold-300" />
-              <span>
-                {BUSINESS_INFO.contactPerson}:{' '}
-                <a href={`tel:${BUSINESS_INFO.phone2}`} className="underline decoration-gold-300/60 hover:text-gold-300">
-                  {BUSINESS_INFO.phone2}
-                </a>
-              </span>
+              <MapPin className="h-5 w-5 shrink-0 text-gold-300" />
+              <span>{BUSINESS_INFO.officeLocation}</span>
             </div>
           </motion.div>
         </div>
 
-        {/* Right Column — Animated Truck Visual, Stacked Boxes & Route Pins */}
+        {/* Right Column — Real Uncropped Brand & Work Showcase Slider + Fullscreen Viewer */}
         <motion.div
-          initial={{ opacity: 0, x: 65 }}
+          initial={{ opacity: 0, x: 55 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.75, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
           className="relative lg:col-span-6"
         >
-          {/* Floating Location Pins */}
+          {/* Floating Location Badge */}
           <motion.div
             animate={{ y: [0, -7, 0] }}
             transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute -top-3 left-4 z-20 hidden items-center gap-2 rounded-2xl border border-white/25 bg-white/95 px-3.5 py-2 text-royal-950 shadow-xl sm:inline-flex"
+            className="absolute -top-4 left-4 z-20 hidden items-center gap-2 rounded-2xl border border-white/25 bg-white px-3.5 py-2 text-royal-950 shadow-xl sm:inline-flex"
           >
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-saffron-500 text-white">
               <MapPin className="h-4 w-4" />
             </span>
             <div className="text-xs">
               <p className="font-extrabold">Pan-India Network</p>
-              <p className="text-slate-600">Door-to-door transport</p>
+              <p className="text-slate-600">{BUSINESS_INFO.contactPerson}: {BUSINESS_INFO.phone2}</p>
             </div>
           </motion.div>
 
-          {/* Floating Box Badge */}
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-            className="absolute -bottom-3 right-3 z-20 hidden items-center gap-2.5 rounded-2xl border border-gold-300/60 bg-royal-950/95 px-4 py-2.5 text-white shadow-xl backdrop-blur-md sm:inline-flex"
-          >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-400 text-royal-950">
-              <Package className="h-4 w-4" />
-            </span>
-            <div className="text-xs">
-              <p className="font-bold text-gold-300">Multi-Layer Packing</p>
-              <p className="text-blue-100">Cartons, wrap &amp; cushioning</p>
-            </div>
-          </motion.div>
+          <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-royal-950/70 p-4 shadow-2xl backdrop-blur-md sm:p-5">
+            {/* Uncropped showcase stage: fixed height frame with object-contain so 0% of any photo or banner is cropped */}
+            <div className="relative flex h-[280px] items-center justify-center overflow-hidden rounded-2xl bg-slate-950/80 p-2 sm:h-[360px]">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={activeSlide.src}
+                  src={activeSlide.src}
+                  alt={activeSlide.title}
+                  initial={{ opacity: 0, scale: 0.97 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.97 }}
+                  transition={{ duration: 0.35 }}
+                  onClick={() => setFullscreenOpen(true)}
+                  className="max-h-full max-w-full cursor-zoom-in rounded-xl object-contain"
+                />
+              </AnimatePresence>
 
-          {/* Main Hero Composition Card */}
-          <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-gradient-to-br from-white/15 to-white/5 p-5 shadow-2xl backdrop-blur-md sm:p-7">
-            {/* Animated SVG Route Curve */}
-            <svg
-              viewBox="0 0 560 360"
-              className="h-auto w-full drop-shadow-xl"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              role="img"
-              aria-label="Illustration of Sri Lakshmi Packers & Movers container truck and stacked cardboard boxes"
-            >
-              {/* Sky/Road Backdrop */}
-              <rect width="560" height="360" rx="22" fill="#0B2358" />
-              <circle cx="455" cy="78" r="46" fill="#FACC15" fillOpacity="0.18" />
-              <circle cx="455" cy="78" r="28" fill="#F97316" fillOpacity="0.3" />
-
-              {/* Animated dashed delivery route */}
-              <motion.path
-                d="M45 96 C 145 45, 250 135, 360 80 C 425 48, 485 75, 515 105"
-                stroke="#FACC15"
-                strokeWidth="3"
-                strokeDasharray="8 8"
-                strokeLinecap="round"
-                initial={{ pathLength: 0.2, opacity: 0.5 }}
-                animate={{ pathLength: 1, opacity: 0.95 }}
-                transition={{ duration: 2.2, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}
-              />
-              {/* Route Nodes */}
-              <circle cx="45" cy="96" r="7" fill="#F97316" stroke="#FEFCE8" strokeWidth="2.5" />
-              <circle cx="360" cy="80" r="6" fill="#FACC15" stroke="#091D4A" strokeWidth="2" />
-              <circle cx="515" cy="105" r="7" fill="#22C55E" stroke="#FEFCE8" strokeWidth="2.5" />
-
-              {/* Highway Surface */}
-              <rect x="0" y="274" width="560" height="86" fill="#07163B" />
-              <line
-                x1="20"
-                y1="316"
-                x2="540"
-                y2="316"
-                stroke="#FACC15"
-                strokeOpacity="0.45"
-                strokeWidth="3"
-                strokeDasharray="24 18"
-              />
-
-              {/* Stacked Cardboard Boxes (Left) */}
-              <g>
-                <rect x="34" y="216" width="66" height="58" rx="6" fill="#D97706" stroke="#FEF3C7" strokeWidth="2" />
-                <rect x="57" y="216" width="20" height="16" fill="#FDE68A" fillOpacity="0.7" />
-                <rect x="44" y="166" width="52" height="50" rx="6" fill="#F59E0B" stroke="#FEF3C7" strokeWidth="2" />
-                <rect x="62" y="166" width="16" height="13" fill="#FEF3C7" fillOpacity="0.75" />
-                <rect x="104" y="232" width="46" height="42" rx="5" fill="#B45309" stroke="#FDE68A" strokeWidth="2" />
-              </g>
-
-              {/* Moving Container Truck (Animated subtle bounce) */}
-              <motion.g
-                animate={{ y: [0, -3, 0] }}
-                transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+              {/* Fullscreen button */}
+              <button
+                type="button"
+                onClick={() => setFullscreenOpen(true)}
+                className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-sm transition-colors hover:bg-saffron-500"
+                aria-label="View image full screen"
               >
-                {/* Truck Shadow */}
-                <ellipse cx="336" cy="282" rx="164" ry="10" fill="#020617" fillOpacity="0.55" />
+                <Expand className="h-3.5 w-3.5" />
+                <span>Full Screen</span>
+              </button>
 
-                {/* Container Cargo Body */}
-                <rect
-                  x="168"
-                  y="144"
-                  width="230"
-                  height="118"
-                  rx="12"
-                  fill="url(#truckBodyGrad)"
-                  stroke="#FDE047"
-                  strokeWidth="2.5"
-                />
-                {/* Orange brand stripe */}
-                <rect x="168" y="220" width="230" height="22" fill="#F97316" />
-                {/* Truck Container Brand Text */}
-                <text
-                  x="283"
-                  y="188"
-                  textAnchor="middle"
-                  fill="#FDE047"
-                  fontSize="19"
-                  fontWeight="800"
-                  fontFamily="Outfit, sans-serif"
-                >
-                  SRI LAKSHMI
-                </text>
-                <text
-                  x="283"
-                  y="208"
-                  textAnchor="middle"
-                  fill="#FFFFFF"
-                  fontSize="11"
-                  fontWeight="700"
-                  letterSpacing="2"
-                  fontFamily="Plus Jakarta Sans, sans-serif"
-                >
-                  PACKERS &amp; MOVERS
-                </text>
-                <text
-                  x="283"
-                  y="235"
-                  textAnchor="middle"
-                  fill="#FFFFFF"
-                  fontSize="10.5"
-                  fontWeight="800"
-                  letterSpacing="1.2"
-                  fontFamily="Plus Jakarta Sans, sans-serif"
-                >
-                  ALL OVER INDIA • SAFE &amp; SECURE
-                </text>
+              {/* Prev / Next arrows */}
+              <button
+                type="button"
+                onClick={() =>
+                  setSlideIndex(
+                    (prev) =>
+                      (prev - 1 + HERO_SHOWCASE_SLIDES.length) %
+                      HERO_SHOWCASE_SLIDES.length
+                  )
+                }
+                aria-label="Previous showcase slide"
+                className="absolute left-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white transition-colors hover:bg-saffron-500"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setSlideIndex((prev) => (prev + 1) % HERO_SHOWCASE_SLIDES.length)
+                }
+                aria-label="Next showcase slide"
+                className="absolute right-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white transition-colors hover:bg-saffron-500"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </div>
 
-                {/* Truck Cabin */}
-                <path
-                  d="M402 174H466C476 174 484 180 489 189L508 224C510 229 511 234 511 240V262H402V174Z"
-                  fill="#EA580C"
-                  stroke="#FDE047"
-                  strokeWidth="2.5"
-                />
-                {/* Windshield */}
-                <path
-                  d="M422 188H463C469 188 474 192 477 197L490 220H422V188Z"
-                  fill="#DBEAFE"
-                />
-                {/* Headlight */}
-                <rect x="498" y="236" width="13" height="10" rx="3" fill="#FEF08A" />
-                {/* Bumper */}
-                <rect x="164" y="258" width="352" height="10" rx="5" fill="#1E293B" />
-
-                {/* Wheels */}
-                <circle cx="228" cy="274" r="22" fill="#0F172A" stroke="#94A3B8" strokeWidth="4" />
-                <circle cx="228" cy="274" r="9" fill="#FACC15" />
-                <circle cx="348" cy="274" r="22" fill="#0F172A" stroke="#94A3B8" strokeWidth="4" />
-                <circle cx="348" cy="274" r="9" fill="#FACC15" />
-                <circle cx="462" cy="274" r="22" fill="#0F172A" stroke="#94A3B8" strokeWidth="4" />
-                <circle cx="462" cy="274" r="9" fill="#FACC15" />
-              </motion.g>
-
-              <defs>
-                <linearGradient id="truckBodyGrad" x1="168" y1="144" x2="398" y2="262" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#1D4ED8" />
-                  <stop offset="1" stopColor="#0F2C6E" />
-                </linearGradient>
-              </defs>
-            </svg>
-
-            {/* Caption strip below illustration indicating fleet photo slot */}
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/15 bg-royal-950/60 px-4 py-2.5 text-xs text-blue-100">
-              <span className="inline-flex items-center gap-2 font-semibold text-gold-300">
-                <Truck className="h-4 w-4" />
-                <span>Hero Fleet Visual (Ready for Client Truck Photo)</span>
-              </span>
-              <span className="text-blue-200/90">All-India Door-to-Door Relocation</span>
+            {/* Caption + Slide Dots */}
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+              <div>
+                <p className="font-display text-sm font-bold text-gold-300">
+                  {activeSlide.title}
+                </p>
+                <p className="text-xs text-blue-100">{activeSlide.caption}</p>
+              </div>
+              <div className="flex items-center gap-1.5">
+                {HERO_SHOWCASE_SLIDES.map((s, i) => (
+                  <button
+                    key={s.src}
+                    type="button"
+                    onClick={() => setSlideIndex(i)}
+                    aria-label={`Show hero slide ${i + 1}`}
+                    className={`h-2 rounded-full transition-all ${
+                      i === slideIndex ? 'w-6 bg-gold-300' : 'w-2 bg-white/35'
+                    }`}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </motion.div>
       </div>
+
+      {/* Fullscreen Hero Image Modal */}
+      <AnimatePresence>
+        {fullscreenOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setFullscreenOpen(false)}
+            className="fixed inset-0 z-[70] flex flex-col items-center justify-center bg-black/95 p-4 backdrop-blur-md"
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeSlide.title}
+          >
+            <button
+              type="button"
+              onClick={() => setFullscreenOpen(false)}
+              className="absolute right-5 top-5 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-saffron-500"
+              aria-label="Close full screen image"
+            >
+              <X className="h-6 w-6" />
+            </button>
+            <img
+              src={activeSlide.src}
+              alt={activeSlide.title}
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-[85vh] max-w-[95vw] rounded-xl object-contain shadow-2xl"
+            />
+            <p className="mt-3 text-center font-display text-base font-bold text-gold-300">
+              {activeSlide.title}
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

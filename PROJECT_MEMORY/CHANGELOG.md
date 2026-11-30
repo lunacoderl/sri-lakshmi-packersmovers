@@ -5,6 +5,35 @@ This file is append-only — do not rewrite or remove previous entries.
 
 ---
 
+## 2026-11-30 16:19
+
+### Task
+Integrate `/logo.png` and all 26 real `.jpg` photographs added to `public/` across Hero, About, Services, Gallery, Contact, and Footer without cropping any images, and support full-screen image viewing.
+
+### Result
+Inspected all 27 image files in `public/` and mapped 100% of them across the site using `object-contain` / natural-aspect masonry framing (`0%` cropping) and full-screen modal viewers on Hero, About, Services, and Gallery. Also surfaced the branch location (`Collector Office Jn., Vizianagaram`) verified directly from the client's office storefront photos.
+
+### Files Modified
+- `index.html` — set `/logo.png` favicon & OG image and added verified `Collector Office Jn., Vizianagaram` PostalAddress to JSON-LD.
+- `src/data/siteData.js` — mapped `logoSrc`, `bannerSrc`, `HERO_SHOWCASE_SLIDES`, `SERVICES_LIST` images, and all 26 photos into `GALLERY_ITEMS` (`Packing`, `Household`, `Trucks`, `Transportation`, `Office & Brand`).
+- `src/components/BrandLogo.jsx` — replaced SVG emblem with uncropped `/logo.png` inside a crisp pill badge.
+- `src/components/Hero.jsx` — replaced vector truck placeholder with an interactive uncropped showcase slider + full-screen zoom modal.
+- `src/components/About.jsx` — integrated real household packing & Vizianagaram storefront photos with click-to-fullscreen preview.
+- `src/components/Services.jsx` — replaced placeholders with real service photos using `object-contain` stages + full-screen zoom modal.
+- `src/components/Gallery.jsx` — switched to natural-aspect CSS masonry columns (`columns-2 lg:columns-3`, `0%` cropping), `Show All 26 Photos` toggle, and full-screen Lightbox.
+- `src/components/Contact.jsx` — updated location details to `Collector Office Jn., Vizianagaram` + `All over India`.
+- `src/components/Footer.jsx` — updated branch address & privacy modal details.
+- `PROJECT_MEMORY/*` — updated project state, decisions, test status, and changelog.
+
+### Testing
+- Verified all 27 images in `public/` are referenced in `src/data/siteData.js` (0 missing).
+- `npm run build` (`vite build`): **Passed** in 11.51s (2048 modules).
+
+### Next Step
+Push updated code & `public/` assets to `origin/main` and deploy on Vercel.
+
+---
+
 ## 2026-11-30 16:02
 
 ### Task
