@@ -20,14 +20,14 @@ Real client logo & 26 work/office photos integrated without cropping; production
 ## Completed Features
 - Added `vercel.json` (Vite SPA rewrites & asset caching), `.gitignore`, and `README.md`.
 - Integrated `/logo.png` into `Navbar` (`BrandLogo.jsx`), `Footer`, and `index.html` favicon/OG tags.
-- `Hero` section with uncropped auto-advancing showcase slider, full-screen zoom modal, word-by-word H1 reveal, and verified phone CTA (`9133390200`).
+- `Hero` section with uncropped auto-advancing showcase slider, full-screen zoom modal, word-by-word H1 reveal, and verified phone CTA (`9133990200`).
 - `About` section with office interior featured photo (`/0f90fd95-befb-4d72-96e8-fcfb2aa05630.jpg`), Vizianagaram storefront inset (`/09cbed76-8fd4-4805-b129-52591234ce2e.jpg`), full-screen zoom, coordinator card (`I. Bangar Raju`), and 4-item Trust Strip.
 - `Services` section with 6 service cards using uncropped `object-contain` real photos, full-screen preview modal, and click-to-prefill Contact quote flow.
 - `Gallery` section displaying all 26 real work & office photos in natural-aspect CSS masonry (`0%` cropping), category filters (`All | Packing | Household | Trucks | Transportation | Office & Brand`), `View All 26 Real Work Photos` toggle, and full-screen Lightbox.
 - `Testimonials` section with 3-card desktop / 1-card mobile auto-carousel using `Awaiting Verified Client Review` slots.
 - `FAQ` section with 7 single-open accordion items.
 - `Contact` & `Footer` with verified `Collector Office Jn., Vizianagaram` office location, All-India coverage, React Hook Form validation, and pre-filled WhatsApp enquiry handoff.
-- `FloatingButtons` fixed bottom-right stack (direct Call `9133390200`, WhatsApp, Scroll to Top).
+- `FloatingButtons` fixed bottom-right stack (direct Call `9133990200`, WhatsApp, Scroll to Top).
 
 ## In Progress
 - Pushing updated assets and components to `origin/main`.

@@ -5,7 +5,7 @@ A responsive, vibrant, animation-rich one-page business website for **Sri Lakshm
 ## Business Details
 - **Business Name:** Sri Lakshmi Packers & Movers
 - **Contact Person:** I. Bangar Raju
-- **Phone Number:** `+91 9133390200`
+- **Phone Number:** `+91 9133990200`
 - **Service Coverage:** All over India
 - **Core Promise:** Safe and secure delivery
 
